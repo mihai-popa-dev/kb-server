@@ -1,0 +1,6 @@
+node_modules
+data
+obsidian
+.git
+.env
+*.log

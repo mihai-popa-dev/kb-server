@@ -1,10 +1,5 @@
 const { getDb } = require('./database');
 
-// Turn the search text into a single FTS5 phrase; inner quotes are escaped by doubling them
-function toFtsPhrase(text) {
-    return '"' + String(text).replace(/"/g, '""') + '"';
-}
-
 function setupMCP(app) {
 
     // MCP endpoint — lists available tools
@@ -92,6 +87,9 @@ function setupMCP(app) {
 }
 
 function kbSearch({ query, namespace, limit = 5}) {
+
+    if (!query || !String(query).trim()) return { results: [], count: 0 };
+    
     const db = getDb();
 
     let sql = `
@@ -166,5 +164,13 @@ function kbIngest({title, content, source = '', namespace = 'shared', tier = 'co
         message: `Document "${title}" loaded successfully`
     };
 }
+
+    function toFtsPhrase(query) {
+        return String(query)
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(t => '"' + t.replace(/"/g, '""') + '"')
+            .join(' ');
+    }
 
 module.exports = { setupMCP };
