@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
-const {initDatabase} = require('./databse');
-const { setupMCP } = require('.mcp');
+const {initDatabase} = require('./database');
+const { setupMCP } = require('./mcp');
 const { setupRoutes } = require('./routes');
 
 const PORT = process.env.KB_PORT || 3000;

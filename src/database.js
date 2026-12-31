@@ -42,7 +42,7 @@ async function initDatabase() {
         )
     `);
 
-    // Keep FTS intex in sync with documents table
+    // Keep FTS index in sync with documents table
     db.exec(`
         CREATE TRIGGER IF NOT EXISTS documents_ai
         AFTER INSERT ON documents BEGIN
@@ -77,4 +77,4 @@ function getDb() {
     return db;
 }
 
-modules.exports = { initDatabase, getDb };
+module.exports = { initDatabase, getDb };
